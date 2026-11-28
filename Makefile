@@ -21,7 +21,8 @@ OBJS=$(OBJ_DIR)/main.o \
 	$(OBJ_DIR)/run_cat.o \
 	$(OBJ_DIR)/run_who.o  \
 	$(OBJ_DIR)/run_head.o \
-	$(OBJ_DIR)/run_tail.o
+	$(OBJ_DIR)/run_tail.o \
+	$(OBJ_DIR)/run_ps.o
 
 # 1. 최종 실행 파일 생성
 all: $(TARGET)
@@ -96,7 +97,9 @@ $(OBJ_DIR)/run_head.o: app/main.h lib/run_head.c
 $(OBJ_DIR)/run_tail.o: app/main.h lib/run_tail.c
 	@mkdir -p $(OBJ_DIR)
 	$(CC) $(CFLAGS) -c lib/run_tail.c -o $(OBJ_DIR)/run_tail.o
-
+$(OBJ_DIR)/run_ps.o: app/main.h lib/run_ps.c
+	@mkdir -p $(OBJ_DIR)
+	$(CC) $(CFLAGS) -c lib/run_ps.c -o $(OBJ_DIR)/run_ps.o
 # 3. clean 작업: 폴더를 삭제함 
 # (-r 옵션: 폴더 내부까지 삭제)
 .PHONY: clean

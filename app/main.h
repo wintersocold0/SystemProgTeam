@@ -24,7 +24,7 @@ extern int n_choices;
 
 void print_menu(WINDOW *,int);
 void run_ls();
-void run_cd();z
+void run_cd();
 void run_cp();
 void run_mkdir();
 void run_rmdir();
@@ -37,6 +37,7 @@ void run_cat();
 void run_head();
 void run_tail();
 void run_who();
+void run_ps();
 
 #define CD_MAX_ITEMS 256
 
