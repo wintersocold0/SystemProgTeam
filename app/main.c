@@ -15,7 +15,8 @@ char *choices[] = {
     "cat  - Display the contents of a file",
     "head - Display the first N lines of a file",
     "tail - Display the last N lines of a file",
-    "who  - Display information about users currently logged in",
+    "who  - Display logged-in users",
+    "ps   - Display running processes",
     "exit - Exit the program"
 };
 int n_choices = sizeof(choices) / sizeof(char *);
@@ -168,8 +169,11 @@ int main() {
                     my_menu_win = recreate_menu_win(my_menu_win);
                 }else if (highlight == 14) { // tail
                     run_tail();
-                }else if (strncmp(choices[highlight - 1], "who ", 4) == 0) { // who
+                }else if (highlight == 15) { // who
                     run_who();
+                    my_menu_win = recreate_menu_win(my_menu_win);
+                }else if (highlight == 16) { // ps
+                    run_ps();
                     my_menu_win = recreate_menu_win(my_menu_win);
                 }else if (highlight == n_choices) { // exit
                     choice = highlight;
