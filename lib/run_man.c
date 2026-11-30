@@ -150,7 +150,7 @@ void run_man(void) {
             mvwaddnstr(man_win, win_height - 3, 3,
                        "Up/Down: scroll | PgUp/PgDn: page", text_width);
             mvwaddnstr(man_win, win_height - 2, 3,
-                       "Space: next line | Esc: back", text_width);
+                       "Enter: next line | Esc: back", text_width);
         } else {
             mvwaddstr(man_win, 0, 4, " Manual (MAN) ");
             if (selected < first) {
