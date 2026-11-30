@@ -148,7 +148,7 @@ void run_man(void) {
             mvwprintw(man_win, 0, 4, " %.*s(1) ", win_width - 10, page->name);
             max_top = draw_man_page(man_win, page, top, visible_rows, text_width);
             mvwaddnstr(man_win, win_height - 3, 3,
-                       "Up/Down: scroll | PgUp/PgDn: page", text_width);
+                       "Up/Down: scroll", text_width);
             mvwaddnstr(man_win, win_height - 2, 3,
                        "Enter: next line | Esc: back", text_width);
         } else {
@@ -207,10 +207,6 @@ void run_man(void) {
                 --top;
             } else if (key == KEY_DOWN || key == '\n' || key == KEY_ENTER) {
                 ++top;
-            } else if (key == KEY_PPAGE) {
-                top -= visible_rows;
-            } else if (key == KEY_NPAGE) {
-                top += visible_rows;
             }
 
             if (top < 0) {
@@ -243,10 +239,6 @@ void run_man(void) {
                 --selected;
             } else if (key == KEY_DOWN) {
                 ++selected;
-            } else if (key == KEY_PPAGE) {
-                selected -= visible_rows;
-            } else if (key == KEY_NPAGE) {
-                selected += visible_rows;
             }
 
             if (selected < 0) {
