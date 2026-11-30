@@ -53,9 +53,9 @@ static const ManPage man_pages[] = {
     {"grep", "Find lines that contain a text keyword.",
      "grep [-ncir] KEYWORD PATH",
      "-n  Include line numbers.\n"
-+     "-c  Print only the matching line count per file. Overrides -n.\n"
-+     "-i  Ignore letter case.\n"
-+     "-r  Search recursively. Required when the path is a directory.",
+     "-c  Print only the matching line count per file. Overrides -n.\n"
+     "-i  Ignore letter case.\n"
+     "-r  Search recursively. Required when the path is a directory.",
      "grep -n -i hello notes.txt",
      "Choose options, then enter the keyword and file or directory path."},
     {"find", "List paths under a starting path and optionally filter by name.",
@@ -63,7 +63,7 @@ static const ManPage man_pages[] = {
      "-name PATTERN  Match the entry name using a wildcard pattern.",
      "find . -name '*.txt'",
      "-name is selected initially. Enter a pattern such as *.txt in the name field.\n"
-+     "Leave the path empty to start in the current directory."},
+     "Leave the path empty to start in the current directory."},
     {"cat", "Display the contents of a file.",
      "cat FILE", NULL,
      "cat notes.txt",
