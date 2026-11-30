@@ -38,6 +38,7 @@ void run_head();
 void run_tail();
 void run_who();
 void run_ps();
+void run_chmod();
 
 #define CD_MAX_ITEMS 256
 
