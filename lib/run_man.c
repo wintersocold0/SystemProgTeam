@@ -150,7 +150,7 @@ void run_man(void) {
             mvwaddnstr(man_win, win_height - 3, 3,
                        "Up/Down: scroll | PgUp/PgDn: page", text_width);
             mvwaddnstr(man_win, win_height - 2, 3,
-                       "Space: next page | Esc: back", text_width);
+                       "Space: next line | Esc: back", text_width);
         } else {
             mvwaddstr(man_win, 0, 4, " Manual (MAN) ");
             if (selected < first) {
@@ -209,7 +209,7 @@ void run_man(void) {
                 ++top;
             } else if (key == KEY_PPAGE) {
                 top -= visible_rows;
-            } else if (key == KEY_NPAGE || key == ' ') {
+            } else if (key == KEY_NPAGE) {
                 top += visible_rows;
             }
 
