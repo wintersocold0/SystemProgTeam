@@ -129,7 +129,7 @@ void run_man(void) {
         if (win_height < 8 || win_width < 24) {
             mvwaddnstr(man_win, 0, 0, "Resize terminal or Esc", win_width);
             int key = wgetch(man_win);
-            if (key == 27 || key == 'q' || key == ERR) {
+            if (key == 27 || key == ERR) {
                 break;
             }
             if (key == KEY_RESIZE) {
@@ -150,7 +150,7 @@ void run_man(void) {
             mvwaddnstr(man_win, win_height - 3, 3,
                        "Up/Down: scroll | PgUp/PgDn: page", text_width);
             mvwaddnstr(man_win, win_height - 2, 3,
-                       "Space: next page | Esc/q: back", text_width);
+                       "Space: next page | Esc: back", text_width);
         } else {
             mvwaddstr(man_win, 0, 4, " Manual (MAN) ");
             if (selected < first) {
@@ -180,7 +180,7 @@ void run_man(void) {
             mvwaddnstr(man_win, win_height - 3, 3,
                        "/: search | Enter: open", text_width);
             mvwaddnstr(man_win, win_height - 2, 3,
-                       "Up/Down: move | Esc/q: back", text_width);
+                       "Up/Down: move | Esc: back", text_width);
         }
 
         wrefresh(man_win);
@@ -194,7 +194,7 @@ void run_man(void) {
             top = 0;
             continue;
         }
-        if (key == 27 || key == 'q') {
+        if (key == 27) {
             if (page == NULL) {
                 break;
             }
