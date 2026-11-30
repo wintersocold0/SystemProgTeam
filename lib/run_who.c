@@ -101,13 +101,14 @@ static ssize_t read_who_record(int fd, struct utmp *record) {
 static void show_who_record(WINDOW *win, int row, int width,
                             const struct utmp *record) {
     time_t seconds = (time_t)record->ut_tv.tv_sec;
-    struct tm *local = localtime(&seconds);
-    char login_time[32];
+char *cp = ctime(&seconds);
+char login_time[32];
 
-    if (local == NULL ||
-        strftime(login_time, sizeof(login_time), "%Y-%m-%d %H:%M", local) == 0) {
-        strcpy(login_time, "?");
-    }
+if (cp == NULL) {
+    strcpy(login_time, "?");
+} else {
+    snprintf(login_time, sizeof(login_time), "%16.16s", cp);
+}
 
     // A full-width utmp field may not end in a null byte.
     int has_host = record->ut_host[0] != '\0';
